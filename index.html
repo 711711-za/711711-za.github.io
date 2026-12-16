@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Bozheng Xiang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --primary: #144354;
+      --primary-hover: #0d2f3c;
+      --ink: #1b242a;
+      --ink-secondary: #4e5d66;
+      --ink-muted: #687680;
+      --rule: #e1eaee;
+      --rule-strong: #c5d6dd;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.62;
+      overflow-wrap: break-word;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: rgba(20, 67, 84, 0.32);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--primary-hover);
+      text-decoration-color: var(--primary-hover);
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 28px 76px;
+    }
+
+    /* Subtle wave-optics hairline */
+    .wave-rule {
+      width: 100%;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .wave-rule svg {
+      width: 100%;
+      height: 26px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 36px;
+      margin-bottom: 44px;
+    }
+
+    .header-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name {
+      margin: 0 0 10px;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .affiliation {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .header-links {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .header-links .sep {
+      margin: 0 10px;
+      color: var(--rule-strong);
+      font-weight: 400;
+    }
+
+    .portrait {
+      flex: 0 0 148px;
+      width: 148px;
+    }
+
+    .portrait img {
+      width: 148px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--rule);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 48px;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 22px;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--primary);
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--rule);
+    }
+
+    /* About */
+    .about p {
+      margin: 0 0 15px;
+      max-width: 66ch;
+    }
+
+    .about p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* News */
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .news-list li {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+      align-items: baseline;
+    }
+
+    .news-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .news-date {
+      font-size: 14px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Projects */
+    .project {
+      padding-left: 20px;
+      border-left: 2px solid var(--rule);
+      margin-bottom: 48px;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-title {
+      margin: 0 0 5px;
+      font-size: 18.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .project-tag {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .project-figure {
+      margin: 0 0 16px;
+    }
+
+    .project-figure a {
+      display: block;
+      text-decoration: none;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 8px;
+      background-color: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    .project-figure a:hover,
+    .project-figure a:focus-visible {
+      border-color: var(--primary);
+    }
+
+    .project-figure img {
+      width: 100%;
+    }
+
+    .project-figure figcaption {
+      margin-top: 9px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .project-takeaway {
+      margin: 0 0 12px;
+    }
+
+    .project-links {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .project-did {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+    }
+
+    .project-did li {
+      margin-bottom: 4px;
+    }
+
+    .project-did li::marker {
+      color: var(--rule-strong);
+    }
+
+    .label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .plain-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .plain-list li {
+      margin-bottom: 10px;
+    }
+
+    .plain-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .entry-date {
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-sub {
+      margin: 2px 0 0;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+    }
+
+    /* Mathematical Modeling */
+    .modeling-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .modeling-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 12px;
+    }
+
+    .modeling-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .modeling-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.66em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--rule-strong);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 20px 20px 60px;
+      }
+
+      .wave-rule {
+        margin-bottom: 24px;
+      }
+
+      .header {
+        flex-direction: column-reverse;
+        gap: 20px;
+        margin-bottom: 36px;
+      }
+
+      .portrait {
+        flex: none;
+        width: 118px;
+      }
+
+      .portrait img {
+        width: 118px;
+        border-radius: 12px;
+      }
+
+      .name {
+        font-size: 30px;
+      }
+
+      .news-list li {
+        grid-template-columns: 78px 1fr;
+        gap: 12px;
+      }
+
+      .project {
+        padding-left: 14px;
+        margin-bottom: 40px;
+      }
+
+      .project-figure a {
+        padding: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="wave-rule" aria-hidden="true">
+      <svg viewBox="0 0 724 26" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 13 C 45 13, 75 11, 120 13 C 165 15, 200 7, 250 13 C 285 17.5, 315 3.5, 362 13 C 409 22.5, 439 8.5, 474 13 C 524 19, 559 11, 604 13 C 649 15, 679 13, 724 13" stroke="#144354" stroke-opacity="0.42" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+        <path d="M0 13 C 60 13.8, 110 12.2, 165 13 C 225 14, 275 8.5, 362 13 C 449 17.5, 499 12, 559 13 C 614 13.8, 664 12.2, 724 13" stroke="#144354" stroke-opacity="0.18" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+
+    <header class="header">
+      <div class="header-main">
+        <h1 class="name">Bozheng Xiang</h1>
+        <p class="affiliation">B.S. student in Mathematics and Applied Mathematics, University of Shanghai for Science and Technology (2025–2029)</p>
+        <p class="header-links">
+          <a href="mailto:711zhengan711@gmail.com" title="711zhengan711@gmail.com">Email</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/711711-za" target="_blank" rel="noopener noreferrer">GitHub</a><span class="sep" aria-hidden="true">·</span><a href="CV_Bozheng_Xiang.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        </p>
+      </div>
+      <div class="portrait">
+        <img src="images/photo.jpg" alt="Portrait of Bozheng Xiang" width="400" height="500">
+      </div>
+    </header>
+
+    <section class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>I am a second-year undergraduate studying mathematics at the University of Shanghai for Science and Technology. I do undergraduate research at the Centre for Artificial-Intelligence Nanophotonics with Assoc. Prof. Jian Lin, where I simulate diffractive optics in PyTorch.</p>
+      <p>I am interested in computational imaging and physics-based machine learning: how a model of light propagation can be made differentiable, and what happens when that model does not match the real system.</p>
+      <p>I am looking for research opportunities for summer 2027.</p>
+    </section>
+
+    <section aria-labelledby="edu-heading">
+      <h2 id="edu-heading">Education</h2>
+      <div class="entry-head">
+        <span class="label">University of Shanghai for Science and Technology</span>
+        <span class="entry-date">Sep 2025 – Jun 2029 (expected)</span>
+      </div>
+      <p class="entry-sub">B.S. in Mathematics and Applied Mathematics</p>
+      <p class="entry-sub">Coursework: Mathematical Analysis, Linear Algebra, Ordinary Differential Equations, Probability and Statistics</p>
+    </section>
+
+    <section aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      <ul class="news-list">
+        <li>
+          <span class="news-date">Dec 2026</span>
+          <span>Released two open-source diagnostic studies built on public wave-optics code (DeepWaveOptics, 3D-HoloNet).</span>
+        </li>
+        <li>
+          <span class="news-date">Sep 2026</span>
+          <span>Started undergraduate research at the Centre for Artificial-Intelligence Nanophotonics, USST.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+
+      <article class="project">
+        <h3 class="project-title">Where ray tracing stops agreeing with wave optics</h3>
+        <p class="project-tag">Diagnostic study built on the authors' public code · DeepWaveOptics (ICCV 2025)</p>
+        <figure class="project-figure">
+          <a href="images/deepwaveoptics_fig1.png" target="_blank" rel="noopener noreferrer" title="Open full figure">
+            <img src="images/teaser_raywave.png" alt="50% Encircled Energy Radius (EE50) vs. Entrance Pupil Radius comparing wave optics and geometric ray tracing">
+          </a>
+        </figure>
+        <p class="project-takeaway">At small apertures, ray tracing misses diffraction entirely: it predicts sub-micron spots where wave optics gives 5–34 µm. The two models only agree once aberrations dominate, near R = 5 mm, and the sharpest focus sits in between, at R ≈ 3 mm.</p>
+        <ul class="project-did">
+          <li>First reproduced the official benchmark (SSIM 0.9996 against the archived reference), then built an aperture sweep from R = 0.2 to 5 mm.</li>
+          <li>Compared both models on the same traced ray bundle, using encircled-energy radii instead of SSIM, which a near-black spot image inflates.</li>
+        </ul>
+        <p class="project-links"><a href="https://github.com/711711-za/deepwaveoptics-ray-vs-wave-diagnostics" target="_blank" rel="noopener noreferrer">Code</a></p>
+      </article>
+
+      <article class="project">
+        <h3 class="project-title">Neural holography when the propagation model changes</h3>
+        <p class="project-tag">Diagnostic study built on the authors' public code · 3D-HoloNet (Optics Letters 2025)</p>
+        <figure class="project-figure">
+          <a href="images/holonet_fig2.png" target="_blank" rel="noopener noreferrer" title="Open full figure">
+            <img src="images/teaser_holonet.png" alt="Unfiltered reconstructions comparing 3D-DPAC and 3D-HoloNet">
+          </a>
+          <figcaption>Unfiltered reconstructions under ideal propagation: classical 3D-DPAC (left, 15.5 dB) and pretrained 3D-HoloNet (right, 17.3 dB).</figcaption>
+        </figure>
+        <p class="project-takeaway">Without a Fourier filter, the classical double-phase method collapses (−8.6 dB) while the pretrained network degrades gracefully (−3.1 dB). With the filter, the network trails the classical method by 3.8 dB under ideal propagation, consistent with it having learned the calibrated model it was trained with.</p>
+        <ul class="project-did">
+          <li>Ran the official pretrained generator on 8 depth planes, with and without a 4f Fourier filter, against the classical 3D-DPAC baseline.</li>
+          <li>Computed per-plane PSNR only over in-focus pixels, so a dark background does not inflate the score.</li>
+        </ul>
+        <p class="project-links"><a href="https://github.com/711711-za/3d-holonet-aperture-analysis" target="_blank" rel="noopener noreferrer">Code</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="modeling-heading">
+      <h2 id="modeling-heading">Mathematical Modeling</h2>
+      <ul class="modeling-list">
+        <li>CUMCM 2026, Problem A (Sep 2026) — finite-volume model of hot-air drying with a shrinking boundary.</li>
+        <li>ShuWei Cup 2026, Problem B (Nov 2026) — bearing-only localization and scheduling for cooperating UAVs.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <ul class="plain-list">
+        <li><span class="label">Programming:</span> Python, PyTorch (CUDA), NumPy, SciPy, Matplotlib, Git, LaTeX</li>
+        <li><span class="label">Modeling:</span> wave propagation (angular spectrum method), finite-volume methods for PDEs, optimization</li>
+        <li><span class="label">Languages:</span> Mandarin (native), English (CET-6: 557)</li>
+      </ul>
+    </section>
+
+    <footer>
+      Last updated: December 2026
+    </footer>
+  </main>
+</body>
+</html>
