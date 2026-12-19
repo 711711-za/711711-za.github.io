@@ -444,6 +444,10 @@
       <ul class="news-list">
         <li>
           <span class="news-date">Dec 2026</span>
+          <span>Posted a simulation concept study: optical sorting in which each particle's own light decides where it is pushed.</span>
+        </li>
+        <li>
+          <span class="news-date">Dec 2026</span>
           <span>Released two open-source diagnostic studies built on public wave-optics code (DeepWaveOptics, 3D-HoloNet).</span>
         </li>
         <li>
@@ -455,6 +459,23 @@
 
     <section aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
+
+      <article class="project">
+        <h3 class="project-title">A bead that steers itself with its own light</h3>
+        <p class="project-tag">Simulation concept study · optical sorting with diffractive phase masks</p>
+        <figure class="project-figure">
+          <a href="images/sorting_fig.png" target="_blank" rel="noopener noreferrer" title="Open full figure">
+            <img src="images/teaser_sorting.png" alt="Simulated trajectories of PS and silica beads: swapping the phase masks swaps which material is pushed sideways">
+          </a>
+          <figcaption>Same optics, power and flow; only the phase masks differ. Orange: polystyrene, blue: silica.</figcaption>
+        </figure>
+        <p class="project-takeaway">A bead's forward light passes through three fixed phase masks and is relayed back onto the same bead, so the force it feels depends on what it is. With no camera or computer in the loop, two mask sets sort same-size polystyrene and silica beads in opposite directions at ≥ 99% accuracy in simulation, including the "push silica" rule that a fixed optical tweezer cannot implement.</p>
+        <ul class="project-did">
+          <li>Computed optical forces with vector Mie theory, cross-checked against the Maxwell stress tensor, and followed beads in 3D flow with thermal noise.</li>
+          <li>Ran the strongest control I could think of: an optimized static light pattern matches the accuracy for this bead pair, so the open question is when a particle's own light carries information a static pattern cannot use.</li>
+        </ul>
+        <p class="project-links"><a href="https://github.com/711711-za/scattering-feedback-sorting" target="_blank" rel="noopener noreferrer">Project page</a></p>
+      </article>
 
       <article class="project">
         <h3 class="project-title">Where ray tracing stops agreeing with wave optics</h3>
